@@ -11,6 +11,7 @@ Prince of Persia reimplementation written in HTML5 / JavaScript (MS-DOS version)
  - Hay una poción que permite lanzar bolas de fuego (con la tecla F) y otra que convoca 12 ratones que atacan a enemigos o pulsan botones (con la tecla M).
  - Hay puertas interiores para ir de un piso a otro.
  - Hay un formato diferente de pantallas, en esta versión se pueden ver 4 escenas por vez.
+ - Un mapa de prueba ?level=404&health=6&time=60&strength=100&width=0
 
 ## Play Online
 
