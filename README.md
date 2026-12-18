@@ -2,17 +2,6 @@
 
 Prince of Persia reimplementation written in HTML5 / JavaScript (MS-DOS version)
 
-(Esta versión tiene cambios hechos por Claude Code para experimentar con los límites del videojuego original).
-
-## Cambios
-
- - Hay esqueletos mortales e inmortales (los dorados).
- - Hay un editor de niveles.
- - Hay una poción que permite lanzar bolas de fuego (con la tecla F) y otra que convoca 12 ratones que atacan a enemigos o pulsan botones (con la tecla M).
- - Hay puertas interiores para ir de un piso a otro.
- - Hay un formato diferente de pantallas, en esta versión se pueden ver 4 escenas por vez.
- - Un mapa de prueba ?level=404&health=6&time=60&strength=100&width=0
-
 ## Play Online
 
 - Browser: https://princejs.com
@@ -87,6 +76,13 @@ Prince of Persia reimplementation written in HTML5 / JavaScript (MS-DOS version)
   - `npm install`
   - `npm start`
 - Browser: `localhost:8080`
+
+## Deploy (static hosting, e.g. Wasmer Edge)
+
+- Run `npm run build`: it regenerates the service worker list and copies only the files the game needs
+  (about 17 MB, without the README GIFs, converter or sources) into `public/`
+- `Staticfile` tells Wasmer Edge to serve `public/` (`root: public`); other static hosts can serve that folder too
+- Deploy `public/` again after every change (run `npm run build` first)
 
 ## Offline / Service Worker
 
@@ -199,6 +195,5 @@ Converted levels from https://www.popot.org/custom_levels.php:
 
 ## Credits
 
-- https://github.com/oklemenz/PrinceJS ([PrinceJS](https://github.com/oklemenz/PrinceJS))
 - https://github.com/ultrabolido ([PrinceJS](https://github.com/ultrabolido/PrinceJS))
 - https://github.com/jmechner ([Prince-of-Persia-Apple-II](https://github.com/jmechner/Prince-of-Persia-Apple-II))

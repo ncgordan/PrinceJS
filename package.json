@@ -13,6 +13,7 @@
     "start": "http-server",
     "convert": "node converter/index.js",
     "sw": "node scripts/build-sw.js",
+    "build": "node scripts/build-web.js",
     "convert:own:99": "node converter/index.js './converter/98 - Own/level1.xml' 98",
     "convert:own:100": "node converter/index.js './converter/98 - Own/level2.xml' 98",
     "lint": "npm run prettier && eslint . --fix",

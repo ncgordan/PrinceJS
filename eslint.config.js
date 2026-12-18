@@ -7,7 +7,7 @@ const configPrettier = require("eslint-config-prettier");
 
 module.exports = [
   {
-    ignores: ["**/lib/", "**/node_modules/"]
+    ignores: ["**/lib/", "**/node_modules/", "public/"]
   },
   js.configs.recommended,
   configPrettier,
