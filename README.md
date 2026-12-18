@@ -81,8 +81,9 @@ Prince of Persia reimplementation written in HTML5 / JavaScript (MS-DOS version)
 
 - Run `npm run build`: it regenerates the service worker list and copies only the files the game needs
   (about 17 MB, without the README GIFs, converter or sources) into `public/`
-- `Staticfile` tells Wasmer Edge to serve `public/` (`root: public`); other static hosts can serve that folder too
-- Deploy `public/` again after every change (run `npm run build` first)
+- Commit `public/` and push: Wasmer Edge (`Staticfile`: `root: public`) only copies that folder and runs
+  `npm install` / `npm run build` inside it, which the generated `public/package.json` turns into no-ops
+- Run `npm run build` and commit `public/` again after every change
 
 ## Offline / Service Worker
 
