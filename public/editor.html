@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>PrinceJS · Editor de niveles</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/web/favicon.png" />
+    <link type="text/css" rel="stylesheet" href="assets/web/editor.css" />
+    <script src="lib/phaser.min.js"></script>
+    <script src="src/Boot.js"></script>
+    <script src="src/RegisterSW.js"></script>
+    <script src="src/Utils.js"></script>
+    <script src="src/Level.js"></script>
+    <script src="src/LevelBuilder.js"></script>
+    <script src="src/tiles/Base.js"></script>
+    <script src="src/tiles/Button.js"></script>
+    <script src="src/tiles/Chopper.js"></script>
+    <script src="src/tiles/Clock.js"></script>
+    <script src="src/tiles/ExitDoor.js"></script>
+    <script src="src/tiles/Portal.js"></script>
+    <script src="src/tiles/Gate.js"></script>
+    <script src="src/tiles/Loose.js"></script>
+    <script src="src/tiles/Mirror.js"></script>
+    <script src="src/tiles/Potion.js"></script>
+    <script src="src/tiles/Skeleton.js"></script>
+    <script src="src/tiles/Spikes.js"></script>
+    <script src="src/tiles/Star.js"></script>
+    <script src="src/tiles/Sword.js"></script>
+    <script src="src/tiles/Torch.js"></script>
+    <script src="src/editor/EditorModel.js"></script>
+    <script src="src/editor/EditorRender.js"></script>
+    <script src="src/editor/EditorApp.js"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="brand">PrinceJS · Editor</span>
+      <button id="btnNew" title="Nuevo nivel">Nuevo</button>
+      <button id="btnOpen" title="Abrir un fichero JSON de nivel">Abrir…</button>
+      <span class="group">
+        <input id="gameLevelNumber" type="number" min="1" value="1" title="Número de nivel del juego" />
+        <button id="btnLoadGame" title="Cargar assets/maps/levelN.json (o custom/ si N ≥ 90)">Cargar del juego</button>
+      </span>
+      <button id="btnSave" title="Guardar (Ctrl+S)">Guardar</button>
+      <button id="btnSaveAs" title="Guardar como…">Guardar como…</button>
+      <span class="sep"></span>
+      <button id="btnUndo" title="Deshacer (Ctrl+Z)">↶</button>
+      <button id="btnRedo" title="Rehacer (Ctrl+Y)">↷</button>
+      <span class="sep"></span>
+      <button id="btnZoomOut" title="Alejar (-)">−</button>
+      <span id="zoomLabel">2×</span>
+      <button id="btnZoomIn" title="Acercar (+)">+</button>
+      <label class="check"><input id="chkAnimate" type="checkbox" checked /> Animar</label>
+      <label class="check"><input id="chkAllLinks" type="checkbox" /> Ver todas las conexiones</label>
+      <span class="sep"></span>
+      <button id="btnTest" class="primary" title="Probar el nivel en el juego (se abre en otra pestaña)">
+        ▶ Probar
+      </button>
+      <span id="status" class="status"></span>
+    </header>
+
+    <main>
+      <aside class="left">
+        <section>
+          <h2>Herramientas</h2>
+          <div id="tools" class="tools">
+            <button data-tool="paint" title="Pincel (B). Clic derecho: cuentagotas">🖌 Pincel <kbd>B</kbd></button>
+            <button data-tool="select" title="Seleccionar casilla (V)">➜ Seleccionar <kbd>V</kbd></button>
+            <button data-tool="rooms" title="Añadir, seleccionar y borrar habitaciones (R)">
+              ▦ Habitaciones <kbd>R</kbd>
+            </button>
+            <button data-tool="guard" title="Colocar o seleccionar guardias (G)">⚔ Guardias <kbd>G</kbd></button>
+            <button data-tool="prince" title="Colocar la salida del príncipe (P)">♚ Príncipe <kbd>P</kbd></button>
+          </div>
+        </section>
+        <section class="grow">
+          <h2>Paleta</h2>
+          <div id="palette" class="palette"></div>
+        </section>
+        <section>
+          <h2>Pincel</h2>
+          <div id="brushInfo" class="brush"></div>
+        </section>
+      </aside>
+
+      <section id="viewport" class="viewport">
+        <div id="stage" class="stage">
+          <div id="phaser" class="phaser"></div>
+        </div>
+      </section>
+      <canvas id="overlay" class="overlay"></canvas>
+
+      <aside class="right">
+        <section>
+          <h2>Nivel</h2>
+          <div id="levelProps"></div>
+        </section>
+        <section>
+          <h2 id="selTitle">Selección</h2>
+          <div id="selProps"></div>
+        </section>
+        <section>
+          <h2>Príncipe</h2>
+          <div id="princeProps"></div>
+        </section>
+        <section>
+          <h2>Avisos</h2>
+          <ul id="warnings" class="warnings"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="hover" class="footer">&nbsp;</footer>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden />
+  </body>
+</html>

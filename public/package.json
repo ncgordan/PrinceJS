@@ -1,0 +1,9 @@
+{
+  "name": "princejs-public",
+  "private": true,
+  "description": "Generado por scripts/build-web.js (npm run build). No editar a mano.",
+  "scripts": {
+    "build": "echo \"public/ ya está construido\"",
+    "start": "echo \"Se sirve como sitio estático\""
+  }
+}

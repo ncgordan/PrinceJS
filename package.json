@@ -13,20 +13,19 @@
     "start": "http-server",
     "convert": "node converter/index.js",
     "sw": "node scripts/build-sw.js",
-    "build": "node scripts/build-web.js",
     "convert:own:99": "node converter/index.js './converter/98 - Own/level1.xml' 98",
     "convert:own:100": "node converter/index.js './converter/98 - Own/level2.xml' 98",
     "lint": "npm run prettier && eslint . --fix",
     "prettier": "prettier \"**/*.{js,json,md,html}\" --write --log-level error"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/oklemenz/PrinceJS.git"
-  },
-  "bugs": {
-    "url": "https://github.com/oklemenz/PrinceJS/issues"
-  },
-  "homepage": "https://github.com/oklemenz/PrinceJS#readme",
+"repository": {
+  "type": "git",
+  "url": "git+https://github.com/ncgordan/princejs.git"
+},
+"bugs": {
+  "url": "https://github.com/ncgordan/princejs/issues"
+},
+"homepage": "https://github.com/ncgordan/princejs#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.4.0",
