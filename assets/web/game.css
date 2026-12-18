@@ -5,7 +5,9 @@ body {
     margin: 0;
     padding: 0;
     background-color: black;
-    margin-top: 0.5px
+    margin-top: 0.5px;
+    /* Sin barras de scroll: el juego ocupa siempre la ventana (100vw incluye el ancho de la barra) */
+    overflow: hidden;
 }
 
 @media (orientation: landscape) {
